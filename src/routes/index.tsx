@@ -1,23 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CanvasStudio } from "@/components/canvas/CanvasStudio";
+import { Header } from "@/components/layout/Header";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { StatusBar } from "@/components/layout/StatusBar";
+import { useDeltaE } from "@/hooks/useDeltaE";
+import { useSvgOutputs } from "@/hooks/useVectorization";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "VECTOR LAB — Vectorización raster a SVG local" },
+      { name: "description", content: "Estudio client-side para convertir PNG, JPG y WebP en SVG editable con métricas ΔE Oklab reales." },
+      { property: "og:title", content: "VECTOR LAB — Vectorización raster a SVG local" },
+      { property: "og:description", content: "Convierte imágenes a SVG optimizado 100% en tu navegador." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Studio,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Studio() {
+  useSvgOutputs();
+  useDeltaE();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="dark flex h-screen flex-col bg-background text-foreground">
+      <Header />
+      <div className="flex min-h-0 flex-1">
+        <Sidebar />
+        <CanvasStudio />
+      </div>
+      <StatusBar />
     </div>
   );
 }
